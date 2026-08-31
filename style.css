@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+ --blush:#e7b8b7;
+ --rose:#b9787f;
+ --rose-deep:#8d5960;
+ --dusty:#c99398;
+ --pastel:#f4d9d7;
+ --beige:#f2e7d8;
+ --cream:#fffaf4;
+ --gold:#c49a4a;
+ --gold-light:#ead19a;
+ --ink:#5e4646;
+}
+body{margin:0;background:#eaded4;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+.site{width:min(100%,768px);margin:0 auto;background:var(--cream)}
+.page{
+ min-height:100vh;display:grid;place-items:center;padding:16px 10px;position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 12% 10%,rgba(255,255,255,.92) 0 3%,transparent 18%),
+ radial-gradient(circle at 90% 22%,rgba(231,184,183,.42),transparent 26%),
+ radial-gradient(circle at 15% 85%,rgba(196,154,74,.12),transparent 24%),
+ linear-gradient(145deg,#fffaf5 0%,#f4e5dd 46%,#eed6d4 100%);
+}
+.page::before,.page::after{
+ content:"";position:absolute;width:280px;height:420px;opacity:.28;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 45% 15%,transparent 0 32%,rgba(185,120,127,.7) 33% 34%,transparent 35%),
+ radial-gradient(ellipse at 62% 34%,transparent 0 28%,rgba(196,154,74,.75) 29% 30%,transparent 31%),
+ radial-gradient(ellipse at 35% 60%,transparent 0 30%,rgba(185,120,127,.55) 31% 32%,transparent 33%);
+ border-radius:50%;
+}
+.page::before{left:-155px;top:-110px;transform:rotate(-28deg)}
+.page::after{right:-165px;bottom:-130px;transform:rotate(150deg)}
+.cover{position:fixed;inset:0;z-index:20;background:
+ linear-gradient(rgba(255,250,244,.22),rgba(255,250,244,.22)),
+ radial-gradient(circle at 50% 38%,rgba(255,255,255,.95),transparent 28%),
+ linear-gradient(145deg,#f7e4e1,#e6b8b7 55%,#c88d93);
+ transition:opacity 1.25s ease,visibility 1.25s ease,filter 1.25s ease}
+.cover.is-hidden{opacity:0;visibility:hidden;pointer-events:none;filter:blur(10px)}
+.content{
+ position:relative;z-index:2;width:min(100%,570px);min-height:650px;padding:34px 20px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ animation:fadeUp 1s ease both
+}
+.soft-card{
+ min-height:610px;border:1px solid rgba(196,154,74,.32);border-radius:38px;
+ background:rgba(255,250,244,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ box-shadow:0 22px 55px rgba(112,70,71,.12),inset 0 1px rgba(255,255,255,.8)
+}
+.cover-content{padding-bottom:70px}
+.ornament-top{position:absolute;top:9vh;color:var(--gold);font-size:30px;text-shadow:0 0 18px rgba(196,154,74,.55)}
+.overline,.section-title,.section-kicker,.small-label{
+ margin:0;font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:3px;color:var(--rose-deep);font-weight:500
+}
+.overline{font-size:clamp(16px,4vw,24px);line-height:1.5}
+.section-title{font-size:clamp(22px,5vw,31px)}
+.section-kicker,.small-label{font-size:clamp(14px,3.3vw,18px);letter-spacing:2.2px;color:var(--gold)}
+.rule{width:230px;margin:22px auto;display:flex;align-items:center}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.rule span::before{content:"✦";color:var(--gold);padding:0 12px;font-size:13px}
+.subtitle{margin:4px 0 0;font-family:'Cinzel',serif;color:var(--rose-deep);font-size:clamp(32px,7vw,50px);letter-spacing:2px}
+.hero-name{font-family:'Alex Brush',cursive!important;font-weight:400!important;color:var(--rose-deep)!important;
+ font-size:clamp(82px,20vw,145px)!important;line-height:.88!important;margin:20px 0 24px!important;
+ text-shadow:0 2px 16px rgba(255,255,255,.8)}
+.inner-name{font-size:clamp(76px,18vw,126px)!important}
+.cover-date{font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);font-size:clamp(15px,3.5vw,20px);margin:0 0 30px}
+h2,h3{font-family:'Cinzel',serif;text-transform:uppercase;font-weight:500;color:var(--gold);margin:24px 0 12px}
+h2{font-size:clamp(38px,9vw,62px)}
+h3{font-size:clamp(42px,10vw,68px);letter-spacing:2px}
+.intro-text{font-size:clamp(23px,5vw,31px);font-style:italic;line-height:1.35;margin:20px 0 0}
+.message,.gift-text,.confirm-text{max-width:430px;font-size:clamp(19px,4.3vw,25px);line-height:1.5;margin:20px auto 0}
+.main-button{
+ width:min(100%,380px);min-height:66px;border-radius:999px;border:1px solid rgba(154,111,37,.5);
+ background:linear-gradient(115deg,#b68437,#f2d99b 28%,#c69a4d 52%,#f4dda5 76%,#b17d30);
+ color:#5a4330;font-family:'Cinzel',serif;font-size:clamp(15px,3.6vw,19px);letter-spacing:.9px;
+ text-transform:uppercase;text-decoration:none;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 14px 34px rgba(112,70,71,.18),inset 0 1px 0 rgba(255,255,255,.8);cursor:pointer;
+ transition:transform .2s ease,filter .2s ease
+}
+.main-button:hover{filter:brightness(1.04);transform:translateY(-2px)}
+.main-button:active{transform:scale(.985)}
+.action{margin-top:20px}
+.secondary{background:rgba(255,250,244,.76);color:var(--rose-deep);border-color:rgba(196,154,74,.55)}
+.date-content{position:relative}
+.arch{position:absolute;top:70px;width:82%;height:260px;border:1.5px solid rgba(196,154,74,.7);border-bottom:none;border-radius:999px 999px 0 0}
+.date-number{position:relative;z-index:2;margin:70px 0 0;color:var(--rose-deep);font-size:clamp(112px,28vw,178px);line-height:.78}
+.month{margin:14px 0 0;color:var(--gold);font-family:'Cinzel',serif;font-size:clamp(31px,7vw,49px);letter-spacing:7px;text-transform:uppercase}
+.year{font-family:'Cinzel',serif;color:var(--rose-deep);letter-spacing:6px;font-size:clamp(20px,4.5vw,27px);margin:12px 0 0}
+.event-time{font-size:clamp(56px,13vw,82px);line-height:1;margin:18px 0;color:var(--rose-deep)}
+.place{font-family:'Cinzel',serif;color:var(--rose-deep);font-size:clamp(19px,4.5vw,27px);line-height:1.45;text-transform:uppercase;letter-spacing:1px;margin:10px 0}
+.place span{color:var(--gold);font-size:.82em}
+.address{font-size:clamp(19px,4.4vw,26px);font-style:italic;line-height:1.4;margin:14px 0 4px}
+.padrino-name{font-family:'Alex Brush',cursive;color:var(--rose-deep);font-size:clamp(65px,16vw,105px);line-height:.95;margin:28px 0}
+.formal,.signature{font-family:'Alex Brush',cursive;color:var(--rose-deep);font-size:clamp(88px,21vw,140px);line-height:1;margin:24px 0}
+.punctual{font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:2px;font-size:clamp(19px,4.5vw,28px);line-height:1.5;color:var(--rose-deep)}
+.gift-button{margin-top:30px}
+.thanks{font-size:clamp(22px,5vw,31px);line-height:1.4;margin:28px 0 0}
+.signature{font-size:clamp(64px,16vw,100px);margin-top:12px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+ .page{padding:10px 8px}
+ .content{min-height:665px;padding:26px 16px}
+ .soft-card{min-height:615px;border-radius:30px}
+ .cover-content{padding-bottom:58px}
+ .arch{top:75px;height:235px}
+}
