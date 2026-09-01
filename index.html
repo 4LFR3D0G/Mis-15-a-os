@@ -18,26 +18,28 @@
 <main class="site">
 
   
+
 <section id="cover" class="page cover envelope-cover">
-  <div class="envelope-scene">
+  <button id="openBtn" class="envelope-click-area" type="button" aria-label="Abrir invitación">
     <div class="envelope" id="envelope">
       <div class="envelope-back"></div>
+
       <div class="letter-card">
         <p class="letter-small">Mis XV Años</p>
         <div class="letter-name">Karol Fernanda</div>
         <p class="letter-date">10 · OCTUBRE · 2026</p>
       </div>
+
       <div class="envelope-front-left"></div>
       <div class="envelope-front-right"></div>
       <div class="envelope-front-bottom"></div>
       <div class="envelope-flap"></div>
-      <button id="openBtn" class="wax-seal" type="button" aria-label="Abrir invitación">
+
+      <div class="wax-seal" aria-hidden="true">
         <span class="seal-k">K</span>
-        <span class="seal-xv">XV</span>
-      </button>
+      </div>
     </div>
-    <p class="tap-text">Toca el sello para abrir</p>
-  </div>
+  </button>
 </section>
 
   <section id="inicio" class="page">
@@ -120,6 +122,30 @@
     <div class="content soft-card dress-content">
       <p class="section-title">Código de vestimenta</p>
       <p class="formal">Formal</p>
+
+      <div class="dress-silhouettes" aria-hidden="true">
+        <svg class="dress-icon woman-icon" viewBox="0 0 120 210" role="img">
+          <circle cx="60" cy="24" r="12"/>
+          <path d="M60 38 C49 46 46 61 48 78 L35 108 L49 108 L31 183
+                   C45 193 75 193 89 183 L71 108 L85 108 L72 78
+                   C74 61 71 46 60 38 Z"/>
+          <path d="M49 58 C38 69 30 83 24 99"/>
+          <path d="M71 58 C82 69 90 83 96 99"/>
+        </svg>
+
+        <div class="dress-divider"><span></span><b>✦</b><span></span></div>
+
+        <svg class="dress-icon man-icon" viewBox="0 0 120 210" role="img">
+          <circle cx="60" cy="24" r="12"/>
+          <path d="M45 42 L60 55 L75 42 L87 58 L80 112 L70 112 L74 188
+                   L62 188 L60 126 L58 188 L46 188 L50 112 L40 112
+                   L33 58 Z"/>
+          <path d="M52 43 L60 55 L68 43"/>
+          <path d="M60 55 L55 72 L60 82 L65 72 Z"/>
+        </svg>
+      </div>
+
+      <p class="dress-phrase">“Vístete para celebrar un día inolvidable”</p>
     </div>
   </section>
 
