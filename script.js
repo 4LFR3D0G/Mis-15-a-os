@@ -18,11 +18,13 @@ async function startMusic() {
 }
 
 openBtn.addEventListener('click', function () {
+  const envelope = document.getElementById('envelope');
+  envelope.classList.add('open');
   startMusic();
-  cover.classList.add('is-hidden');
+  setTimeout(function () { cover.classList.add('is-hidden'); }, 1850);
   setTimeout(function () {
     document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
-  }, 420);
+  }, 2300);
 });
 
 musicToggle.addEventListener('click', async function () {
