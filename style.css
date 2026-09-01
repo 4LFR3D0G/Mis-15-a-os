@@ -496,3 +496,124 @@ transition:opacity 1.35s ease,visibility 1.35s ease,filter 1.35s ease}
   .photo-envelope-btn{width:96vw}
   .photo-letter-card{left:8%;right:8%;height:70%}
 }
+
+/* === Portada final: sobre realista + transición difuminada de ensueño === */
+.photo-cover{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,255,255,.88),transparent 38%),
+    linear-gradient(145deg,#fff9f6 0%,#f4dfdb 55%,#ecc9ca 100%);
+}
+.photo-envelope-btn{
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  margin:0;
+  padding:0;
+  width:min(94vw,820px);
+  background:transparent;
+  cursor:pointer;
+  position:relative;
+  z-index:3;
+  transition:transform .9s ease,filter .9s ease,opacity .9s ease;
+}
+.photo-envelope{
+  position:relative;
+  width:100%;
+  aspect-ratio:1220/920;
+  filter:drop-shadow(0 24px 28px rgba(80,49,52,.18));
+}
+.envelope-photo-base{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:2px;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.photo-cover.transitioning .photo-envelope-btn{
+  transform:scale(1.035);
+  filter:blur(4px) brightness(1.07);
+  opacity:.38;
+}
+.dream-transition{
+  position:absolute;
+  inset:-12%;
+  z-index:7;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  overflow:hidden;
+}
+.photo-cover.transitioning .dream-transition{
+  visibility:visible;
+  animation:dreamLayer 2.45s ease forwards;
+}
+.cloud{
+  position:absolute;
+  display:block;
+  width:54vw;
+  min-width:360px;
+  height:54vw;
+  min-height:360px;
+  border-radius:50%;
+  filter:blur(44px);
+  opacity:0;
+  background:
+    radial-gradient(circle at 45% 45%,rgba(255,250,247,.98) 0 18%,rgba(242,207,207,.86) 38%,rgba(213,154,161,.43) 58%,transparent 74%);
+  transform:scale(.65);
+}
+.c1{left:-15%;top:12%}
+.c2{right:-18%;top:4%}
+.c3{left:20%;bottom:-28%}
+.c4{right:14%;bottom:-24%}
+.c5{left:24%;top:17%;width:48vw;height:48vw}
+.photo-cover.transitioning .c1{animation:cloudIn 1.8s ease .05s forwards}
+.photo-cover.transitioning .c2{animation:cloudIn 1.75s ease .15s forwards}
+.photo-cover.transitioning .c3{animation:cloudIn 1.7s ease .25s forwards}
+.photo-cover.transitioning .c4{animation:cloudIn 1.65s ease .34s forwards}
+.photo-cover.transitioning .c5{animation:cloudCenter 1.65s ease .5s forwards}
+.dream-glow{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,1) 0 20%,rgba(250,234,232,.96) 42%,rgba(229,190,194,.87) 69%,rgba(207,150,157,.72) 100%);
+  opacity:0;
+}
+.photo-cover.transitioning .dream-glow{
+  animation:glowIn 1.15s ease 1s forwards;
+}
+@keyframes cloudIn{
+  0%{opacity:0;transform:scale(.58) translateY(34px)}
+  55%{opacity:.82}
+  100%{opacity:1;transform:scale(1.22) translateY(0)}
+}
+@keyframes cloudCenter{
+  0%{opacity:0;transform:scale(.45)}
+  100%{opacity:1;transform:scale(1.45)}
+}
+@keyframes glowIn{
+  0%{opacity:0}
+  100%{opacity:1}
+}
+@keyframes dreamLayer{
+  0%{opacity:0}
+  18%{opacity:1}
+  100%{opacity:1}
+}
+.photo-cover.dream-out{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .85s ease,visibility .85s ease;
+}
+@media(max-width:520px){
+  .photo-envelope-btn{width:96vw}
+  .cloud{filter:blur(34px)}
+}

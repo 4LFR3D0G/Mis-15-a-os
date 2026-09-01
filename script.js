@@ -18,13 +18,18 @@ async function startMusic() {
 }
 
 openBtn.addEventListener('click', function () {
-  const envelope = document.getElementById('envelope');
-  envelope.classList.add('open');
+  if (cover.classList.contains('transitioning')) return;
+
+  cover.classList.add('transitioning');
   startMusic();
-  setTimeout(function () { cover.classList.add('is-hidden'); }, 1850);
+
   setTimeout(function () {
-    document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
-  }, 2300);
+    document.getElementById('inicio').scrollIntoView({ behavior: 'auto' });
+  }, 1500);
+
+  setTimeout(function () {
+    cover.classList.add('dream-out');
+  }, 2050);
 });
 
 musicToggle.addEventListener('click', async function () {
